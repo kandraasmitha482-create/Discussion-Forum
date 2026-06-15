@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Discussion Forum Full Stack Application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gateway", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gateway}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"student\",\"email\":\"student@example.edu\",\"password\":\"Password123\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gateway}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"student\",\"password\":\"Password123\"}"
+        }
+      }
+    },
+    {
+      "name": "List Categories",
+      "request": { "method": "GET", "url": "{{gateway}}/api/categories" }
+    },
+    {
+      "name": "Create Post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gateway}}/api/posts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Cloud study thread\",\"content\":\"How do containers compare with serverless?\",\"userId\":1,\"categoryId\":1}"
+        }
+      }
+    },
+    {
+      "name": "Post Details With Comments",
+      "request": { "method": "GET", "url": "{{gateway}}/api/posts/1" }
+    },
+    {
+      "name": "Add Comment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gateway}}/api/comments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"post_id\":1,\"user_id\":1,\"username\":\"ada\",\"content\":\"Helpful thread\",\"parent_id\":null}"
+        }
+      }
+    },
+    {
+      "name": "Semantic Search",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gateway}}/api/search",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"Discussions on database optimization\"}"
+        }
+      }
+    },
+    {
+      "name": "Activity Logs",
+      "request": { "method": "GET", "url": "{{gateway}}/api/logs" }
+    }
+  ]
+}
